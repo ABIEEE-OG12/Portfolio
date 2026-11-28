@@ -1,0 +1,34 @@
+{
+  "name": "Abiegale Lai",
+  "intro": "Exploring relationships between humans, machines, materials, and the environments we inhabit.",
+  "affiliation": "MFA · School of the Art Institute of Chicago",
+  "department": "Art and Technology / Sound Practices",
+  "bio": "I’m Abiegale Lai, a digital media artist and designer. I work with interactive installation, design fiction, and visual narratives to explore how technology shapes what we see, how we act, and how we relate to machines and one another.",
+  "email": "abielai12@163.com",
+  "youtube": "https://www.youtube.com/@AbiegaleLai/playlists",
+  "research": [
+    {
+      "title": "Human–machine relationships",
+      "intro": "How might people and machines share in regulating systems they depend on?",
+      "projects": [
+        "edgerunner/"
+      ]
+    },
+    {
+      "title": "Machine perception",
+      "intro": "What changes when a machine decides what is worth sensing or keeping in view?",
+      "projects": [
+        "p1_watched.html",
+        "edgerunner/"
+      ]
+    },
+    {
+      "title": "Embodied experience",
+      "intro": "How do projection, movement, and material systems shape the way we experience a space?",
+      "projects": [
+        "p2_caged.html",
+        "p4_bloodroot.html"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "sensor": {
+    "kind": "line",
+    "xAxis": {
+      "label": "Added NaCl (g/L)",
+      "range": [
+        0,
+        5
+      ],
+      "ticks": [
+        0,
+        0.5,
+        1,
+        2.5,
+        5
+      ]
+    },
+    "yAxis": {
+      "label": "RAW (ADC units)",
+      "range": [
+        0,
+        300
+      ],
+      "ticks": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300
+      ]
+    },
+    "columns": ["Sample", "Added NaCl (g)", "Added NaCl (g/L)", "RAW (ADC units)"],
+    "series": [
+      {
+        "name": "Water samples",
+        "tone": "ink",
+        "rows": [
+          ["S0", "0", "0", "7.20"],
+          ["S1", "0.05", "0.5", "39.50"],
+          ["S2", "0.10", "1.0", "80.00"],
+          ["S3", "0.25", "2.5", "164.00"],
+          ["S4", "0.50", "5.0", "267.00"]
+        ]
+      }
+    ],
+    "xColumn": 2,
+    "yColumn": 3,
+    "airRaw": "0",
+    "foodColoringRaw": {
+      "drinkingWater": "7.2",
+      "withFoodColoring": "9.2"
+    }
+  },
+  "manual": {
+    "kind": "line",
+    "xAxis": {
+      "label": "Cumulative dosing (mL)",
+      "range": [
+        0,
+        80
+      ],
+      "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "compactTicks": [
+        0,
+        20,
+        30,
+        50,
+        80
+      ]
+    },
+    "yAxis": {
+      "label": "RAW (ADC units)",
+      "range": [
+        0,
+        150
+      ],
+      "ticks": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    "columns": ["Fluid added (mL)", "Tank volume (mL)", "RAW (ADC units)", "EC (mS/cm)"],
+    "series": [
+      {
+        "name": "Enhancement A",
+        "tone": "enhancement",
+        "rows": [
+          ["0", "50", "6.00", "0.189"],
+          ["5", "55", "32.47", "1.025"],
+          ["10", "60", "53.60", "1.692"],
+          ["15", "65", "75.00", "2.367"],
+          ["20", "70", "100.53", "3.368"],
+          ["25", "75", "111.03", "3.719"],
+          ["30", "80", "126.43", "4.235"]
+        ]
+      },
+      {
+        "name": "Neuro-blocker B",
+        "tone": "neuro",
+        "rows": [
+          ["0", "80", "126.43", "4.235"],
+          ["5", "85", "113.47", "3.801"],
+          ["10", "90", "106.00", "3.551"],
+          ["15", "95", "101.17", "3.389"],
+          ["20", "100", "96.50", "3.233"],
+          ["25", "105", "94.40", "3.162"],
+          ["30", "110", "92.27", "3.091"],
+          ["35", "115", "84.50", "2.831"],
+          ["40", "120", "83.10", "2.784"],
+          ["45", "125", "78.50", "2.630"],
+          ["50", "130", "76.47", "2.561"]
+        ],
+        "xOffset": 30
+      }
+    ],
+    "xColumn": 0,
+    "yColumn": 2,
+    "baseline": {
+      "volume": "50",
+      "raw": "6.00",
+      "ec": "0.189"
+    },
+    "fluids": [
+      {
+        "name": "Enhancement Fluid A",
+        "volume": "200",
+        "salt": "1.00",
+        "salinity": "5",
+        "raw": "288.53",
+        "ec": "9.665"
+      },
+      {
+        "name": "Neuro-blocker Fluid B",
+        "volume": "200",
+        "salt": "0",
+        "salinity": "0",
+        "raw": "7.20",
+        "ec": "0.227"
+      }
+    ],
+    "references": [
+      {
+        "axis": "y",
+        "value": 120,
+        "label": "Upper 120"
+      },
+      {
+        "axis": "y",
+        "value": 90,
+        "label": "Lower 90"
+      },
+      {
+        "axis": "x",
+        "value": 30,
+        "label": "Switch to B"
+      }
+    ]
+  },
+  "mechanical": {
+    "kind": "bar",
+    "xAxis": {
+      "label": "Independent trial",
+      "range": [
+        0.5,
+        3.5
+      ],
+      "ticks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "yAxis": {
+      "label": "Water mass (g)",
+      "range": [
+        0,
+        1.2
+      ],
+      "ticks": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.2
+      ]
+    },
+    "columns": ["Trial", "Water mass (g)"],
+    "series": [
+      {
+        "name": "1/8 microstepping",
+        "tone": "ink",
+        "rows": [
+          ["1", "0.46"],
+          ["2", "0.56"],
+          ["3", "0.48"]
+        ]
+      },
+      {
+        "name": "1/4 microstepping",
+        "tone": "outline",
+        "rows": [
+          ["1", "1.01"],
+          ["2", "1.01"],
+          ["3", "1.01"]
+        ]
+      }
+    ],
+    "xColumn": 0,
+    "yColumn": 1,
+    "verification": {
+      "microstepping": "1/4",
+      "pulses": 7675,
+      "intervalUs": 2000,
+      "targetMl": "5",
+      "massG": "4.87",
+      "estimateMl": "4.87",
+      "differencePercent": "−2.6"
+    }
+  },
+  "autonomous": {
+    "kind": "line",
+    "xAxis": {
+      "label": "Dosing stage",
+      "range": [
+        0,
+        5
+      ],
+      "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tickLabels": ["Initial", "1", "2", "3", "4", "5"]
+    },
+    "yAxis": {
+      "label": "RAW (ADC units)",
+      "range": [
+        0,
+        150
+      ],
+      "ticks": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    "columns": ["Stage", "Estimated cumulative injection (mL)", "Stable RAW (ADC units)"],
+    "series": [
+      {
+        "name": "Stable readings",
+        "tone": "ink",
+        "rows": [
+          ["Initial", "0", "4.67"],
+          ["Dose 1", "4.87", "31.07"],
+          ["Dose 2", "9.74", "73.39"],
+          ["Dose 3", "14.61", "94.98"],
+          ["Dose 4", "19.48", "109.88"],
+          ["Dose 5", "24.35", "123.25"]
+        ]
+      }
+    ],
+    "yColumn": 2,
+    "references": [
+      {
+        "axis": "y",
+        "value": 120,
+        "label": "Upper 120"
+      }
+    ],
+    "summary": {
+      "start": "03:25:53",
+      "end": "03:32:23",
+      "durationSeconds": 390,
+      "doses": 5,
+      "totalPulses": 38375,
+      "estimatedVolumeMl": "24.35",
+      "finalStableRaw": "123.25",
+      "instantaneousEc": "4.131"
+    },
+    "initialSelection": 5
+  },
+  "transient": {
+    "kind": "line",
+    "xAxis": {
+      "label": "Time after injection (s)",
+      "range": [
+        0,
+        60
+      ],
+      "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "compactTicks": [
+        0,
+        15,
+        30,
+        45,
+        60
+      ]
+    },
+    "yAxis": {
+      "label": "RAW (ADC units)",
+      "range": [
+        0,
+        70
+      ],
+      "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70
+      ]
+    },
+    "columns": ["Time after injection (s)", "RAW (ADC units)"],
+    "series": [
+      {
+        "name": "Selected recorded samples",
+        "tone": "ink",
+        "rows": [
+          ["0", "53.30"],
+          ["1", "61.37"],
+          ["2", "59.63"],
+          ["3", "58.07"],
+          ["4", "58.83"],
+          ["5", "56.57"],
+          ["6", "44.50"],
+          ["7", "29.60"],
+          ["8", "22.87"],
+          ["9", "20.77"],
+          ["10", "20.07"],
+          ["11", "19.80"],
+          ["12", "19.57"],
+          ["13", "19.77"],
+          ["14", "20.23"],
+          ["15", "21.23"],
+          ["16", "22.53"],
+          ["17", "24.33"],
+          ["18", "26.07"],
+          ["19", "28.10"],
+          ["20", "30.10"],
+          ["21", "31.77"],
+          ["22", "32.67"],
+          ["23", "33.00"],
+          ["24", "33.07"],
+          ["25", "32.73"],
+          ["26", "32.37"],
+          ["27", "31.60"],
+          ["28", "31.27"],
+          ["29", "31.03"],
+          ["30", "30.83"],
+          ["35", "31.43"],
+          ["40", "31.50"],
+          ["45", "31.10"],
+          ["50", "31.13"],
+          ["55", "31.10"],
+          ["59", "31.10"]
+        ]
+      }
+    ],
+    "xColumn": 0,
+    "yColumn": 1,
+    "annotations": [
+      {
+        "x": 1,
+        "y": 61.37,
+        "label": "Peak 61.37",
+        "dy": -10
+      },
+      {
+        "x": 12,
+        "y": 19.57,
+        "label": "Low 19.57",
+        "dy": 19
+      }
+    ],
+    "references": [
+      {
+        "axis": "y",
+        "value": 31.07,
+        "label": "Stable mean 31.07"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+[OVERLOAD DETECTED]
+[ENHANCEMENT COMPLETE]
+Final stable RAW: 123.25
+Total doses: 5
+Total steps: 38375
+Estimated volume: 24.35 mL
+Motor A stopped.
