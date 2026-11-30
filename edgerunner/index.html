@@ -23,6 +23,7 @@
       </a>
       <nav aria-label="Page navigation">
         <a class="index-link" href="#project-notes">Project notes</a>
+        <a class="concept-nav" href="#concept-development" aria-label="Concept Development">Concepts</a>
         <a class="feedback-link" href="#feedback">Skip to feedback</a>
       </nav>
     </div>
@@ -173,7 +174,7 @@
             <dl class="process-list">
               <div><dt>Pump prototypes</dt><dd>Mechanical development began with motor-driven syringes and experiments using stepper motors and lead screws to move the plungers.</dd></div>
               <div><dt>Fluid delivery and drainage</dt><dd>Experiments with delivery and drainage made gravity, siphoning, and unintended fluid movement part of the design process.</dd></div>
-              <div><dt>Shared chamber</dt><dd>The biomorphic chamber developed through CAD revisions and 3D printing experiments. Material limits, leakage, and sealing are part of this work. Physical validation of the latest chamber revision is still pending.</dd></div>
+              <div><dt>Shared chamber</dt><dd>The biomorphic chamber developed through CAD revisions and 3D printing experiments. Material limits, leakage, and sealing are part of this work. At 150 mL the probe was fully immersed in the final chamber. I chose 200 mL as a conservative working limit after seeing overflow above approximately 250 mL. Sealing and reliable delivery remain part of the work.</dd></div>
               <div><dt>Sensing and integration</dt><dd>Ongoing work brings sensor selection and feedback-control development together with the wall mounting, fluid routing, and access for maintenance.</dd></div>
             </dl>
             <section class="experimental-research" id="experimental-research" aria-labelledby="experimental-title">
@@ -294,13 +295,106 @@
                 <summary><span class="experiment-letter">F</span><span>Emergent Transient Behavior</span><span class="expand-icon" aria-hidden="true"></span></summary>
                 <div class="experiment-body">
                   <p>After the first autonomous injection, RAW rose to 61.37 at 1 s and fell to 19.57 at 12 s before settling at a stable mean of 31.07. Local concentration gradients and the way fluid mixed around the sensor might explain these changes. This remains a hypothesis.</p>
-                  <figure class="research-chart" data-experiment-chart="transient">
+                  <figure class="research-chart" id="fig-05-transient" data-experiment-chart="transient">
                     <figcaption><span>Fig. 05</span> Immediate Sensation vs. Regulatory Judgment</figcaption>
                     <div data-plot></div>
                     <p class="research-caption">Selected readings are plotted at their recorded times with straight segments between them. The dashed line marks the stable mean of RAW 31.07.</p>
                   </figure>
                   <p>This introduces two different temporal scales within the machine: immediate sensation and regulatory judgment.</p>
                   <p>The fluid behavior serves as an artistic analogy for physiological responses. The experiment measured the conductivity of a physical mixture.</p>
+                  <p class="research-links"><strong>Related conceptual reflection</strong> <a href="#concept-regulatory-time">The Temporal Scale of Regulation</a></p>
+                </div>
+              </details>
+
+              <details class="experiment" id="experiment-final-chamber">
+                <summary><span class="experiment-letter">G</span><span>Final Chamber &amp; Revised Fluid Characterization <time datetime="2026-11-28">Nov 28, 2026</time></span><span class="expand-icon" aria-hidden="true"></span></summary>
+                <div class="experiment-body">
+                  <p>I established a revised set of fluids and a working volume for the final shared chamber. At 150 mL the EC probe was fully immersed. Overflow began above approximately 250 mL, so I chose a conservative working limit of 200 mL.</p>
+                  <div data-experiment-table="finalChamber" data-caption="Independent fluid measurements before the corrected chamber run"></div>
+                  <p>The Enhancement stock’s EC reading exceeded the upper calibration standard of 12.88 mS/cm. Its reported EC is an approximate extrapolation. RAW remains the primary control variable.</p>
+                  <p><strong>Troubleshooting.</strong> I excluded one trial with 0.5 g of salt in the 150 mL baseline, where the intended mass was 0.15 g. A disconnected 5 V supply invalidated a separate sensor test. The corrected datasets begin after these checks.</p>
+                </div>
+              </details>
+
+              <details class="experiment" id="experiment-final-manual">
+                <summary><span class="experiment-letter">H</span><span>Corrected Final Chamber Manual Fluid Behavior Test <time datetime="2026-11-28">Nov 28, 2026</time></span><span class="expand-icon" aria-hidden="true"></span></summary>
+                <div class="experiment-body">
+                  <p>The chamber started with 150 mL of water at 1 g/L added NaCl. Enhancement stock was 10 g/L; Neuro-blocker contained no added salt. I dosed both fluids by hand in 5 mL increments with drainage inactive.</p>
+                  <p>The chamber’s in-place baseline was RAW 83.23. After 20 mL of Enhancement the reading rose by 60.10 units. Another 25 mL of Neuro-blocker reduced the reading by 21.00 units to RAW 122.33, still above the starting reading.</p>
+                  <figure class="research-chart" data-experiment-chart="finalManual">
+                    <figcaption><span>Fig. 06</span> Corrected Final Chamber Response</figcaption>
+                    <div data-plot></div>
+                    <p class="research-caption">The horizontal scale follows the combined injected volume across A and B. The H baseline was measured inside the filled chamber, after the independent fluid measurements in G.</p>
+                  </figure>
+                  <p class="research-links"><strong>Related conceptual reflections</strong> <a href="#concept-asymmetry">The Asymmetry of Enhancement and Recovery</a> · <a href="#concept-residue">The Accumulation of Residue</a></p>
+                </div>
+              </details>
+
+              <details class="experiment" id="experiment-motor-b">
+                <summary><span class="experiment-letter">I</span><span>Second Motor Dose Calibration <time datetime="2026-11-28">Nov 28, 2026</time></span><span class="expand-icon" aria-hidden="true"></span></summary>
+                <div class="experiment-body">
+                  <p class="research-meta">EDGERUNNER V0.8 · Motor B / Neuro-blocker pump</p>
+                  <p>For three independent water trials, I ran a NEMA17 stepper with a DRV8825 driver at 1/4 microstepping, using 7675 pulses per trial at a 2000 µs STEP interval.</p>
+                  <figure class="research-chart" data-experiment-chart="motorB">
+                    <figcaption><span>Fig. 07</span> Motor B Calibration</figcaption>
+                    <div data-plot></div>
+                    <p class="research-caption">The bars show measured water mass in grams. The Motor A reference is the single larger-dose verification in experiment C.</p>
+                  </figure>
+                  <p>Motor B’s mean was 4.84 g, about 0.62% below the 4.87 g reference for Motor A. I retained 7675 pulses for both motors in V1.0 and used separate estimated dose volumes of 4.87 mL for A and 4.84 mL for B.</p>
+                </div>
+              </details>
+
+              <details class="experiment" id="experiment-dual-motor-01">
+                <summary><span class="experiment-letter">J</span><span>First Dual-Motor Integration Test <time datetime="2026-11-28">Nov 28, 2026</time></span><span class="expand-icon" aria-hidden="true"></span></summary>
+                <div class="experiment-body">
+                  <p class="research-meta">EDGERUNNER V1.0 · Dose-limit fault</p>
+                  <dl class="experiment-facts">
+                    <div><dt>Decision rules</dt><dd>Upper RAW 120, lower RAW 105. Natural mixing for 60 s, a 10-sample stability window and a maximum spread of 4 RAW units.</dd></div>
+                    <div><dt>Delivery limits</dt><dd>Estimated doses of 4.87 mL for A and 4.84 mL for B, with a maximum of three Enhancement doses and an estimated 40 mL injection budget.</dd></div>
+                  </dl>
+                  <figure class="research-chart" data-experiment-chart="dualMotorInitial">
+                    <figcaption><span>Fig. 08</span> Manual and Motor-Commanded Enhancement</figcaption>
+                    <div data-plot></div>
+                    <p class="research-caption">The horizontal axis compares the order of the readings. The manual run used 5 mL steps. The motor test logged commands, and the amount that physically entered the chamber is uncertain.</p>
+                  </figure>
+                  <p>On the third dose, the printed base gripped the syringe too tightly for it to advance. The step count still increased. Open-loop actuation records commanded steps; the 14.61 mL cumulative injection and 164.61 mL tank volume were firmware estimates.</p>
+                  <p>The first dose’s weak response remains unexplained. Fluid routing, incomplete mixing, local concentration gradients or inconsistent delivery could have contributed.</p>
+                  <p>Sensor monitoring worked, Enhancement actuation was partially verified, and dose-limit protection disabled both motors at RAW 106.78. The test ended in FAULT before reaching RAW 120 or switching to Motor B.</p>
+                  <figure class="research-terminal" data-serial-excerpt="dualMotorInitial">
+                    <figcaption>Supplied serial excerpt · Dose-limit stop</figcaption>
+                    <pre></pre>
+                  </figure>
+                  <p class="research-links"><strong>Related conceptual reflection</strong> <a href="#concept-regulatory-time">The Temporal Scale of Regulation</a></p>
+                </div>
+              </details>
+
+              <details class="experiment experiment--milestone" id="experiment-autonomous-transition">
+                <summary><span class="experiment-letter">K</span><span>First Autonomous Dual-Motor Transition <time datetime="2026-11-28">Nov 28, 2026</time></span><span class="expand-icon" aria-hidden="true"></span></summary>
+                <div class="experiment-body">
+                  <p class="research-meta">EDGERUNNER V1.0 · Autonomous transition verified</p>
+                  <p>After beginning at approximately 21:41:19, the system reached stable RAW 124.80 at 21:45:16, about 3 min 57 s into the run. The reading crossed the programmed threshold of RAW 120, and the controller initiated Neuro-blocker dosing on Motor B.</p>
+                  <figure class="research-chart research-chart--milestone" data-experiment-chart="autonomousTransition">
+                    <figcaption><span>Fig. 09</span> Autonomous Transition · Stable Readings</figcaption>
+                    <div data-plot></div>
+                    <p class="research-caption">The plotted record ends at the third stable Neuro-blocker reading. After dose B04, an instantaneous RAW 122.13 was recorded about 14 s into mixing; the supplied record ends during that window.</p>
+                  </figure>
+                  <figure class="research-terminal" data-serial-excerpt="autonomousTransition">
+                    <figcaption>Supplied serial excerpt · A-to-B transition</figcaption>
+                    <pre></pre>
+                  </figure>
+                  <p>I reused liquid from the preceding test and changed the permitted startup baseline range. The firmware restarted its chamber estimate at 150 mL; the physical starting volume remains unverified.</p>
+                  <p>The autonomous switch and the start of Motor B are verified. Successful termination at the lower threshold of RAW 105 remains open.</p>
+                  <p class="research-links"><strong>Related conceptual reflections</strong> <a href="#concept-asymmetry">The Asymmetry of Enhancement and Recovery</a> · <a href="#concept-normality">Who Defines Normality?</a> · <a href="#concept-regulatory-time">The Temporal Scale of Regulation</a></p>
+                </div>
+              </details>
+
+              <details class="experiment" id="experiment-exhibition-tuning">
+                <summary><span class="experiment-letter">L</span><span>Exhibition-oriented Behavioral Tuning <span class="research-meta proposed-label">Proposed · Awaiting validation</span></span><span class="expand-icon" aria-hidden="true"></span></summary>
+                <div class="experiment-body">
+                  <p>I am considering these EDGERUNNER V1.1 parameters to make the installation’s timing easier to follow during an exhibition. The decisions would still depend on physical sensor readings.</p>
+                  <div data-experiment-table="exhibitionTuning" data-caption="V1.0 settings and proposed V1.1 changes"></div>
+                  <p>The proposed 9.68 mL Neuro-blocker dose is a linear estimate from water calibration. Both the larger dose and the 45-second mixing window need physical validation.</p>
+                  <p class="research-links"><strong>Related conceptual reflections</strong> <a href="#concept-normality">Who Defines Normality?</a> · <a href="#concept-regulatory-time">The Temporal Scale of Regulation</a></p>
                 </div>
               </details>
 
@@ -310,21 +404,32 @@
                   <div>
                     <h6>Validated</h6>
                     <ul>
-                      <li>EC sensor characterization and two-point calibration</li>
+                      <li>EC characterization and two-point calibration</li>
                       <li>Manual enhancement and dilution</li>
-                      <li>Mechanical dose calibration</li>
-                      <li>Sensor-controlled motor actuation</li>
-                      <li>Single-motor autonomous enhancement</li>
+                      <li>Revised fluids and practical chamber volume assessment</li>
+                      <li>Independent dose calibration of both motors</li>
+                      <li>Sensor-controlled actuation and single-motor autonomous enhancement</li>
+                      <li>Autonomous A-to-B transition and feedback-triggered start of Motor B</li>
+                      <li>Software dose-limit protection</li>
                     </ul>
                   </div>
                   <div>
-                    <h6>Pending further integration</h6>
+                    <h6>Partially validated / In progress</h6>
                     <ul>
-                      <li>Second motor dose calibration</li>
-                      <li>Autonomous Neuro-blocker dosing</li>
-                      <li>Dual-motor automatic transition</li>
-                      <li>One complete regulation cycle in the wall-mounted installation</li>
-                      <li>Long-term refill and drainage integration</li>
+                      <li>Reliable dosing with the complete mechanism installed</li>
+                      <li>Autonomous Neuro-blocker dilution</li>
+                      <li>Mixing and concentration response in the final chamber</li>
+                      <li>Exhibition-oriented parameter tuning</li>
+                      <li>One complete cycle ending in verified recovery termination</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h6>Pending</h6>
+                    <ul>
+                      <li>Long-term continuous operation</li>
+                      <li>Automated replenishment and active drainage</li>
+                      <li>Independent physical liquid-level verification</li>
+                      <li>Direct verification of motor position or delivered dose</li>
                     </ul>
                   </div>
                 </div>
@@ -359,6 +464,137 @@
               <h4>Documentation</h4>
               <div class="gallery-grid" data-gallery-grid></div>
             </div>
+          </div>
+        </details>
+
+        <details id="concept-development">
+          <summary><h3>Concept Development</h3><span class="expand-icon" aria-hidden="true"></span></summary>
+          <div class="detail-body concept-development">
+            <header class="concept-intro">
+              <p class="research-subtitle">What the process of making revealed.</p>
+              <p>I began Edgerunner by asking how humans and machines could coexist and what it takes to sustain a hybrid body. As I worked, the liquids, mechanisms, and control logic brought questions into view that I had not anticipated. The making became a way to change the idea as well as give it form.</p>
+            </header>
+
+            <details class="concept-entry" id="concept-material-incompatibility">
+              <summary>
+                <span class="concept-entry-meta">CD-01 · Material and bodily inquiry</span>
+                <h4 class="concept-title">The Incompatibility of Flesh and Machine</h4>
+                <span class="concept-statement">“A human body cannot metabolize a screw.”</span>
+                <span class="concept-summary">Coexistence begins with materials that keep their own requirements.</span>
+                <span class="expand-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="concept-body">
+                <p>A screw gives me a concrete way into the question of integration. Mechanical components can be engineered to coexist with tissue, and each continues to have distinct material needs. I use the screw as a material metaphor for the speculative body in Edgerunner.</p>
+                <p>Once I started building the installation, integration began to feel like an ongoing negotiation between materials. A technological component can become part of a body while sustaining its own requirements. I want to find out what makes that coexistence possible.</p>
+                <p class="research-links"><strong>Related sections</strong> <a href="#about">About Edgerunner</a> · <a href="#speculative-context">Speculative Context</a> · <a href="#system">System &amp; Behavior</a></p>
+              </div>
+            </details>
+
+            <details class="concept-entry" id="concept-asymmetry">
+              <summary>
+                <span class="concept-entry-meta">CD-02 · Experimental discovery · <time datetime="2026-11-28">Nov 28, 2026</time></span>
+                <h4 class="concept-title">The Asymmetry of Enhancement and Recovery</h4>
+                <span class="concept-statement">“Enhancement and recovery are not equivalent inverse processes.”</span>
+                <span class="concept-summary">The saline test needed more liquid to undo only part of the first change.</span>
+                <span class="expand-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="concept-body">
+                <figure class="concept-figure" data-asymmetry>
+                  <figcaption>Resource expenditure and regulatory effect</figcaption>
+                  <div data-asymmetry-values></div>
+                  <p class="research-caption">The two scales compare the amount of liquid added and the magnitude of the RAW response recorded in experiment H.</p>
+                </figure>
+                <p>I designed the fluids as opposing interventions. Their effects turned out to be unequal: concentrated saline raised the reading quickly, while dilution used more liquid and reversed only part of the rise. That difference emerged from the specific fluid mechanism I had built.</p>
+                <p>In Edgerunner, this becomes a physical metaphor for what it takes to sustain an enhancement. Fluid, time, and mechanical labor make the cost of managing its consequences perceptible.</p>
+                <p class="research-links"><strong>Experimental evidence</strong> <a href="#experiment-final-manual">H — Corrected Final Chamber Manual Fluid Behavior Test</a></p>
+              </div>
+            </details>
+
+            <details class="concept-entry" id="concept-residue">
+              <summary>
+                <span class="concept-entry-meta">CD-03 · Material and conceptual discovery · <time datetime="2026-11-28">Nov 28, 2026</time></span>
+                <h4 class="concept-title">The Accumulation of Residue</h4>
+                <span class="concept-statement">“The system can return to a normal reading without returning to its original material state.”</span>
+                <span class="concept-summary">Dilution changes concentration while the salt added earlier remains in the chamber.</span>
+                <span class="expand-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="concept-body">
+                <p>When Neuro-blocker adds water, the salt spreads through more liquid. The amount added earlier stays in the chamber when drainage is inactive. Conductivity can fall while the material history of the intervention remains.</p>
+                <p>This distinction changed how I understand recovery. I began to think of it as the ability to continue under altered conditions. A threshold can describe the condition at one moment while leaving the history of the material unresolved.</p>
+                <figure class="concept-figure" data-material-history>
+                  <figcaption>Material History</figcaption>
+                  <div class="material-stages" data-material-stages></div>
+                  <p class="research-caption">Theoretical material balance based on nominal solution preparation and injection volumes, assuming no drainage or leakage. Each symbol represents 0.01 g of nominal added salt. The diagram depicts mass using symbols with illustrative placement.</p>
+                </figure>
+                <section class="concept-figure dilution-model" data-dilution-model aria-labelledby="dilution-title" hidden>
+                  <h5 id="dilution-title">Try dilution</h5>
+                  <label for="blocker-added">Neuro-blocker added (mL)</label>
+                  <input id="blocker-added" type="range" min="0" max="30" step="1" value="0">
+                  <p class="research-caption">This model estimates added-salt concentration from volume and mass.</p>
+                  <div class="dilution-result">
+                    <div data-dilution-chamber></div>
+                    <output for="blocker-added" aria-live="polite" data-dilution-output></output>
+                  </div>
+                </section>
+                <p class="research-links"><strong>Experimental evidence</strong> <a href="#experiment-final-manual">H — Corrected Final Chamber Manual Fluid Behavior Test</a></p>
+              </div>
+            </details>
+
+            <details class="concept-entry" id="concept-normality">
+              <summary>
+                <span class="concept-entry-meta">CD-04 · Control system and critical inquiry · <time datetime="2026-11-28">Nov 28, 2026</time></span>
+                <h4 class="concept-title">Who Defines Normality?</h4>
+                <span class="concept-statement">“The machine can act autonomously, but it cannot independently define its own normality.”</span>
+                <span class="concept-summary">The machine chooses when to act within criteria I set.</span>
+                <span class="expand-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="concept-body">
+                <p>During the first successful transition, the machine crossed the threshold I had programmed and switched to Neuro-blocker on its own. In working with the thresholds, I saw how changing one number could change when it identified overload, intervened, or counted a response as recovery.</p>
+                <p>I am interested in this gap between autonomy of action and authority over the rules. Adjusting the controller gave me a practical way to examine who defines stability.</p>
+                <p class="research-links"><strong>Experimental evidence</strong> <a href="#experiment-autonomous-transition">K — First Autonomous Dual-Motor Transition</a> · <a href="#experiment-exhibition-tuning">L — Exhibition-oriented Behavioral Tuning</a></p>
+                <p class="research-links"><strong>Related sections</strong> <a href="#stability">Who Defines Stability?</a> · <a href="#beyond-anthropocentrism">Beyond Anthropocentrism</a></p>
+              </div>
+            </details>
+
+            <details class="concept-entry" id="concept-regulatory-time">
+              <summary>
+                <span class="concept-entry-meta">CD-05 · Experimental discovery and exhibition development</span>
+                <h4 class="concept-title">The Temporal Scale of Regulation</h4>
+                <span class="concept-statement">“Sensing a change is not the same as deciding how to respond to it.”</span>
+                <span class="concept-summary">Waiting and mixing belong to the installation’s behavior.</span>
+                <span class="expand-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="concept-body">
+                <p>On November 27, I watched the first post-injection reading rise and drop before settling. On November 28, changes at the probe also lagged behind some injections. Local concentration gradients and mixing remain possible explanations.</p>
+                <p>The pump’s motion, the movement of liquid, and the control decision each have their own timing. A visitor may see stillness while the apparatus is monitoring or waiting for conditions to settle. I want to make that waiting and deciding perceptible.</p>
+                <p class="research-links"><strong>Experimental evidence</strong> <a href="#fig-05-transient">F — Emergent Transient Behavior, Fig. 05</a> · <a href="#experiment-dual-motor-01">J — First Dual-Motor Integration Test</a> · <a href="#experiment-autonomous-transition">K — First Autonomous Dual-Motor Transition</a> · <a href="#experiment-exhibition-tuning">L — Exhibition-oriented Behavioral Tuning</a></p>
+              </div>
+            </details>
+
+            <details class="concept-entry" id="concept-maintenance">
+              <summary>
+                <span class="concept-entry-meta">CD-06 · Ongoing inquiry and future development</span>
+                <h4 class="concept-title">Maintenance Generates Maintenance</h4>
+                <span class="concept-statement">“Every intervention creates new conditions that must be maintained.”</span>
+                <span class="concept-summary">An intervention can solve one problem and create another demand for resources.</span>
+                <span class="expand-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="concept-body">
+                <p>Adding Neuro-blocker reduces concentration and takes up storage capacity. That creates a demand for drainage and replenishment. An enhanced body might likewise depend on ongoing support, as well as delivery mechanisms, energy, and replacements.</p>
+                <p>This brings me back to the economics of the speculative world. Who could sustain the material conditions required to remain enhanced?</p>
+                <figure class="research-flow concept-loop">
+                  <figcaption>Recurring maintenance demands</figcaption>
+                  <ol><li>Technological enhancement</li><li>Internal disturbance</li><li>Regulatory intervention</li><li>Material accumulation</li><li>Waste removal and replenishment</li><li>Further maintenance requirements</li></ol>
+                  <p class="research-caption">The final step feeds back into further intervention. Drainage, replenishment and long-term autonomy remain development goals.</p>
+                </figure>
+                <p class="research-links"><strong>Related sections</strong> <a href="#speculative-context">Speculative Context</a> · <a href="#system">System &amp; Behavior</a> · <a href="#concept-asymmetry">CD-02 — Asymmetry</a> · <a href="#concept-residue">CD-03 — Residue</a></p>
+              </div>
+            </details>
+
+            <section class="concept-method" aria-labelledby="making-method">
+              <h4 id="making-method">Research Through Making</h4>
+              <p>Speculation shaped the first design. Fabrication and experimentation then revealed relationships I had not expected. I use engineering as a method of artistic inquiry: observing how the installation behaves gives me new questions, which I take back into the next design.</p>
+            </section>
           </div>
         </details>
 

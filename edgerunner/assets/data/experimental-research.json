@@ -414,5 +414,132 @@
         "label": "Stable mean 31.07"
       }
     ]
+  },
+  "finalChamber": {
+    "date": "2026-11-28",
+    "initialVolumeMl": 150,
+    "intendedMaxVolumeMl": 200,
+    "observedOverflowAboveApproximatelyMl": 250,
+    "probeFullyImmersed": true,
+    "ecUpperStandardMsCm": "12.88",
+    "invalidTrials": ["Baseline prepared with 0.5 g NaCl in 150 mL instead of 0.15 g.", "EC sensor 5V supply disconnected."],
+    "columns": ["Fluid", "Preparation", "Added NaCl", "RAW", "EC (mS/cm)"],
+    "rows": [
+      ["Enhancement A", "500 mL water + 5 g NaCl", "10 g/L", "487.13", "16.318"],
+      ["Baseline", "150 mL water + 0.15 g NaCl", "1 g/L", "81.30", "2.723"],
+      ["Neuro-blocker B", "Water with no added salt", "0 g/L", "7.57", "0.239"]
+    ]
+  },
+  "finalManual": {
+    "date": "2026-11-28",
+    "initialVolumeMl": 150,
+    "baselineGPerL": 1,
+    "enhancementGPerL": 10,
+    "blockerGPerL": 0,
+    "incrementMl": 5,
+    "activeDrainage": false,
+    "columns": ["Stage", "A (mL)", "B (mL)", "Total (mL)", "RAW", "EC (mS/cm)"],
+    "rows": [
+      ["Baseline", "0", "0", "150", "83.23", "2.788"],
+      ["A01", "5", "0", "155", "101.37", "3.396"],
+      ["A02", "10", "0", "160", "121.50", "4.070"],
+      ["A03", "15", "0", "165", "131.73", "4.413"],
+      ["A04", "20", "0", "170", "143.33", "4.801"],
+      ["B01", "20", "5", "175", "132.87", "4.451"],
+      ["B02", "20", "10", "180", "131.97", "4.421"],
+      ["B03", "20", "15", "185", "128.60", "4.308"],
+      ["B04", "20", "20", "190", "124.20", "4.160"],
+      ["B05", "20", "25", "195", "122.33", "4.098"]
+    ]
+  },
+  "motorB": {
+    "date": "2026-11-28",
+    "firmware": "V0.8",
+    "microstepping": "1/4",
+    "stepIntervalUs": 2000,
+    "pulsesPerTrial": 7675,
+    "testLiquid": "water",
+    "motorAReference": "mechanical.verification.massG",
+    "estimatedDoseVolumeMl": "4.84",
+    "columns": ["Trial", "Measured water mass (g)"],
+    "rows": [
+      ["01", "4.99"],
+      ["02", "4.74"],
+      ["03", "4.79"],
+      ["Mean", "4.84"]
+    ]
+  },
+  "dualMotorInitial": {
+    "date": "2026-11-28",
+    "firmware": "V1.0",
+    "config": {
+      "upperRaw": 120,
+      "lowerRaw": 105,
+      "motorAEstimatedDoseMl": "4.87",
+      "motorBEstimatedDoseMl": "4.84",
+      "mixingSeconds": 60,
+      "stabilitySamples": 10,
+      "maxRawSpread": 4,
+      "maxEnhancementDoses": 3,
+      "estimatedInjectionBudgetMl": 40
+    },
+    "commandedVolumeEstimateMl": "14.61",
+    "estimatedTankVolumeMl": "164.61",
+    "actualVolumeVerified": false,
+    "outcome": "FAULT · Motor A dose limit",
+    "serialExcerpt": ["[STABLE RAW] 106.78", "[FAULT] Motor A dose limit reached.", "Estimated tank volume: 164.61 mL", "Both motors disabled."],
+    "columns": ["Stage", "Stable RAW"],
+    "rows": [
+      ["Initial", "83.95"],
+      ["Enhancement Dose 1", "84.49"],
+      ["Enhancement Dose 2", "105.94"],
+      ["Enhancement Dose 3", "106.78"]
+    ]
+  },
+  "autonomousTransition": {
+    "date": "2026-11-28",
+    "firmware": "V1.0",
+    "upperRaw": 120,
+    "lowerRaw": 105,
+    "startedApproximatelyAt": "21:41:19",
+    "transitionAt": "21:45:16",
+    "transitionAfterApproximatelySeconds": 237,
+    "firmwareStartingVolumeEstimateMl": 150,
+    "actualStartingVolumeVerified": false,
+    "autonomousTransitionVerified": true,
+    "autonomousRecoveryTerminationVerified": false,
+    "incompleteMixingObservation": {
+      "stage": "Neuro-blocker Dose 4",
+      "approxSecondsAfterDose": 14,
+      "instantaneousRaw": "122.13"
+    },
+    "serialExcerpt": ["21:45:16 — [STABLE RAW] 124.80", "[OVERLOAD DETECTED]", "[ENHANCEMENT COMPLETE]", "[SWITCHING TO BLOCKER]", "[BLOCKER START] Dose 1"],
+    "columns": ["Stage", "Stable RAW"],
+    "rows": [
+      ["Initial", "107.58"],
+      ["Enhancement Dose 1", "112.48"],
+      ["Enhancement Dose 2", "116.25"],
+      ["Enhancement Dose 3", "124.80"],
+      ["Neuro-blocker Dose 1", "123.37"],
+      ["Neuro-blocker Dose 2", "124.33"],
+      ["Neuro-blocker Dose 3", "121.50"]
+    ]
+  },
+  "exhibitionTuning": {
+    "status": "proposed-awaiting-validation",
+    "firmware": "V1.1",
+    "columns": ["Parameter", "V1.0", "Proposed V1.1"],
+    "rows": [
+      ["Upper threshold", "120 RAW", "105 RAW"],
+      ["Lower threshold", "105 RAW", "100 RAW"],
+      ["Motor A pulses", "7675", "7675"],
+      ["Motor B pulses", "7675", "15350"],
+      ["Motor A estimated dose", "4.87 mL", "4.87 mL"],
+      ["Motor B estimated dose", "4.84 mL", "9.68 mL"],
+      ["Mixing time", "60 s", "45 s"],
+      ["Stability window", "10 samples", "10 samples"],
+      ["Maximum RAW spread", "4", "2"],
+      ["Estimated added volume budget", "40 mL", "40 mL"]
+    ]
   }
 }

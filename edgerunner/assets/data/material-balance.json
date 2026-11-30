@@ -1,0 +1,19 @@
+{
+  "type": "theoretical nominal material balance",
+  "assumptions": [
+    "no drainage",
+    "no leakage"
+  ],
+  "baseline": {
+    "liquidMl": 150,
+    "addedSaltG": "0.15",
+    "symbols": 15
+  },
+  "enhancement": {
+    "liquidMl": 20,
+    "addedSaltG": "0.20",
+    "symbols": 20
+  },
+  "recordedDilutionVolumeMl": 25,
+  "simulatorMaxBlockerMl": 30
+}

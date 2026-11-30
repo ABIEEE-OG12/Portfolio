@@ -1,5 +1,8 @@
+import { novemberCharts, renderConceptFigures } from "./research-nov28.js";
+
 const archive = document.querySelector(".experimental-research");
 const process = document.querySelector("#process");
+const concepts = document.querySelector("#concept-development");
 const svgNamespace = "http://www.w3.org/2000/svg";
 
 function html(tag, className = "", text = "") {
@@ -26,7 +29,7 @@ function samples(dataset) {
       row,
       series,
       seriesIndex,
-      x: dataset.xColumn === undefined ? rowIndex : Number(row[dataset.xColumn]) + (series.xOffset ?? 0),
+      x: series.xValues?.[rowIndex] ?? ((dataset.xColumn === undefined ? rowIndex : Number(row[dataset.xColumn])) + (series.xOffset ?? 0)),
       y: Number(row[dataset.yColumn]),
     })),
   );
@@ -118,24 +121,28 @@ function drawAnnotations(chart, dataset, geometry) {
   }
 }
 
+function researchTable(columns, rows, caption) {
+  const table = html("table", "research-table");
+  table.createCaption().textContent = caption;
+  const header = table.createTHead().insertRow();
+  for (const column of columns) {
+    const cell = html("th", "", column);
+    cell.scope = "col";
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    const record = body.insertRow();
+    for (const value of row) record.insertCell().textContent = value;
+  }
+  return table;
+}
+
 function dataTables(dataset) {
   const details = html("details", "research-data");
   details.append(html("summary", "", "View measured values"));
-  for (const series of dataset.series) {
-    const table = html("table", "research-table");
-    table.createCaption().textContent = series.name;
-    const header = table.createTHead().insertRow();
-    for (const column of dataset.columns) {
-      const cell = html("th", "", column);
-      cell.scope = "col";
-      header.append(cell);
-    }
-    const body = table.createTBody();
-    for (const row of series.rows) {
-      const record = body.insertRow();
-      for (const value of row) record.insertCell().textContent = value;
-    }
-    details.append(table);
+  for (const { name, rows } of dataset.tables ?? dataset.series) {
+    details.append(researchTable(dataset.columns, rows, name));
   }
   return details;
 }
@@ -243,39 +250,87 @@ function createChart(figure, dataset) {
   new ResizeObserver(([entry]) => draw(Math.floor(entry.contentRect.width))).observe(frame);
 }
 
-async function loadCharts() {
-  const figures = [...archive.querySelectorAll("[data-experiment-chart]")];
-  try {
-    const response = await fetch(new URL("./assets/data/experimental-research.json", import.meta.url));
+let datasetRequest;
+
+function experimentData() {
+  datasetRequest ??= fetch(new URL("./assets/data/experimental-research.json", import.meta.url)).then(response => {
     if (!response.ok) throw new Error("Experimental data unavailable.");
-    const data = await response.json();
-    for (const figure of figures) createChart(figure, data[figure.dataset.experimentChart]);
+    return response.json();
+  });
+  return datasetRequest;
+}
+
+async function loadArchive() {
+  const figures = [...archive.querySelectorAll("[data-experiment-chart]")];
+  const tables = [...archive.querySelectorAll("[data-experiment-table]")];
+  const logs = [...archive.querySelectorAll("[data-serial-excerpt]")];
+  try {
+    const data = await experimentData();
+    const plots = { ...data, ...novemberCharts(data) };
+    for (const figure of figures) createChart(figure, plots[figure.dataset.experimentChart]);
+    for (const host of tables) {
+      const record = data[host.dataset.experimentTable];
+      host.classList.add("experiment-table");
+      host.append(researchTable(record.columns, record.rows, host.dataset.caption));
+    }
+    for (const figure of logs) {
+      figure.querySelector("pre").textContent = data[figure.dataset.serialExcerpt].serialExcerpt.join("\n");
+    }
   } catch {
-    for (const figure of figures) {
-      figure.querySelector("[data-plot]").append(
-        html("p", "research-caption", "The chart could not load. Use the experimental data download below."),
-      );
+    const unfilled = [
+      ...figures.map(figure => figure.querySelector("[data-plot]")),
+      ...tables,
+      ...logs.map(figure => figure.querySelector("pre")),
+    ];
+    for (const host of unfilled) {
+      if (host.hasChildNodes()) continue;
+      host.append(html("span", "research-caption", "This record is available in the experimental data download."));
     }
   }
 }
 
-function revealExperiment() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (!target || !archive.contains(target)) return;
-  process.open = true;
-  const experiment = target.closest("details.experiment");
-  if (experiment) experiment.open = true;
-  requestAnimationFrame(() => target.scrollIntoView());
+async function loadConcepts() {
+  try {
+    const data = await experimentData();
+    await renderConceptFigures(concepts, data.finalManual, html, svg);
+  } catch {
+    for (const host of concepts.querySelectorAll("[data-asymmetry-values], [data-material-stages]")) {
+      if (host.hasChildNodes()) continue;
+      host.append(html("p", "research-caption", "The figure is unavailable. See the linked experiment below."));
+    }
+  }
 }
 
-if (archive && process) {
-  function loadOnOpen() {
-    if (!process.open) return;
-    process.removeEventListener("toggle", loadOnOpen);
-    loadCharts();
+function revealNote(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target?.closest(".accordion")) return;
+  for (let detail = target.closest("details"); detail; detail = detail.parentElement.closest("details")) {
+    detail.open = true;
   }
-  process.addEventListener("toggle", loadOnOpen);
-  window.addEventListener("hashchange", revealExperiment);
-  revealExperiment();
-  loadOnOpen();
+  const summary = target.matches("details") ? target.querySelector(":scope > summary") : target;
+  if (!summary.matches("summary")) summary.tabIndex = -1;
+  requestAnimationFrame(() => {
+    summary.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
 }
+
+function whenOpened(details, callback) {
+  if (!details) return;
+  function load() {
+    if (!details.open) return;
+    details.removeEventListener("toggle", load);
+    callback();
+  }
+  details.addEventListener("toggle", load);
+  load();
+}
+
+window.addEventListener("hashchange", () => revealNote(location.hash));
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) revealNote(link.hash);
+});
+revealNote(location.hash);
+if (archive) whenOpened(process, loadArchive);
+whenOpened(concepts, loadConcepts);

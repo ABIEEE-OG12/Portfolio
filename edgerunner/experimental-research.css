@@ -291,3 +291,138 @@
   .research-flow ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .research-flow li + li::before { inset: calc(50% - .18rem) auto auto -.72rem; rotate: -45deg; }
 }
+
+/* November 28 records and their related concept notes. */
+.site-header nav { flex-wrap: wrap; justify-content: flex-end; }
+.site-header .concept-nav { color: var(--muted); text-decoration: none; }
+.site-header .concept-nav:hover { color: var(--text); text-decoration: underline; }
+
+.experiment-table .research-table td { white-space: normal; overflow-wrap: anywhere; }
+.plot-series--commanded polyline { stroke-dasharray: 3 4; }
+.plot-swatch--commanded { border-block-start-style: dashed; }
+.proposed-label { display: block; margin-block-start: .2rem; }
+
+.research-links { font-size: .875rem; }
+.research-links > strong { display: block; }
+
+.concept-development {
+  --concept-blue: #315a70;
+  --concept-green: #416348;
+}
+
+.concept-intro { max-inline-size: var(--detail-copy-width); margin-block-end: .85rem; }
+.concept-intro .research-subtitle { margin-block-start: 0; }
+.concept-intro p + p { margin-block-start: .65rem; }
+
+.concept-development details.concept-entry {
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+.concept-development details.concept-entry > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .2rem .85rem;
+  padding: .9rem .15rem;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.concept-entry summary > :not(.expand-icon) { grid-column: 1; }
+.concept-entry summary .expand-icon { grid-column: 2; grid-row: 1 / span 4; }
+.concept-development details.concept-entry:not([open]) > summary .expand-icon::after { display: block; }
+
+.concept-entry-meta {
+  font: .74rem/1.5 var(--mono);
+  color: var(--description);
+}
+
+.concept-title { font-size: clamp(1.12rem, 2.4vw, 1.45rem); font-weight: 650; }
+.concept-statement { font-weight: 560; }
+.concept-summary { color: var(--description); font-size: .875rem; }
+.concept-entry summary:hover .concept-title { text-decoration: underline; text-underline-offset: .18em; }
+
+.concept-body { padding: .2rem 0 1.2rem; min-inline-size: 0; }
+.concept-body > * + * { margin-block-start: .85rem; }
+.concept-body > p { max-inline-size: var(--detail-copy-width); }
+.concept-development .concept-method { margin-block-start: 0; }
+
+.concept-method {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1.2rem;
+  max-inline-size: var(--detail-copy-width);
+}
+
+.concept-method h4 {
+  color: var(--text);
+  font: 700 1.8rem/1.1 var(--display);
+  margin-block-end: .45rem;
+}
+
+.concept-figure {
+  border: 1px solid var(--line);
+  padding: clamp(.6rem, 2vw, 1rem);
+  min-inline-size: 0;
+}
+
+.concept-figure figcaption, .concept-figure h5 {
+  color: var(--text);
+  font: 650 1rem/1.35 var(--body);
+  margin: 0 0 .65rem;
+}
+
+.concept-comparison { display: grid; gap: .8rem 1rem; }
+.concept-comparison-card { --comparison-ink: var(--concept-blue); padding: .55rem .6rem; border: 1px solid var(--line); }
+.concept-comparison-card--neuro { --comparison-ink: var(--concept-green); }
+.concept-measure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .35rem;
+  margin-block: .4rem .65rem;
+  font-size: .8rem;
+}
+
+.concept-bar {
+  display: block;
+  grid-column: 1 / -1;
+  block-size: 4px;
+  margin-block-start: .3rem;
+  background: var(--line);
+}
+
+.concept-bar::before { content: ""; display: block; inline-size: var(--fill); block-size: 100%; background: var(--comparison-ink); }
+.comparison-result { margin-block-start: .6rem; color: var(--text); font-size: .9rem; font-weight: 600; }
+
+.material-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.25rem, 1vw, .8rem); }
+.material-stage { min-inline-size: 0; padding: .35rem clamp(.2rem, 1vw, .65rem); border: 1px solid var(--line); }
+.material-stage h5 { font-size: .8rem; overflow-wrap: anywhere; }
+.material-chamber { display: block; inline-size: min(100%, 8rem); block-size: auto; margin-inline: auto; }
+.material-liquid { fill: var(--panel); }
+.material-outline { fill: none; stroke: var(--control-line); }
+.material-initial { fill: var(--text); }
+.material-added { fill: var(--concept-blue); }
+.material-values { font: .72rem/1.35 var(--mono); }
+.material-values dt { margin-block-start: .3rem; font-weight: 500; overflow-wrap: anywhere; }
+.material-values dd { color: var(--text); margin: .05rem 0 0; }
+.material-legend { margin-block-start: .55rem; font-size: .78rem; }
+
+.dilution-model label { display: block; color: var(--text); font-size: .88rem; }
+.dilution-model input { display: block; min-block-size: 2.75rem; inline-size: min(100%, 24rem); accent-color: var(--concept-blue); }
+.dilution-model .research-caption { margin-block-start: 0; }
+.dilution-result { display: grid; grid-template-columns: minmax(3.75rem, 7rem) minmax(0, 1fr); gap: .75rem; align-items: center; }
+.dilution-result output { color: var(--text); font: .76rem/1.6 var(--mono); overflow-wrap: anywhere; }
+
+.concept-loop li:last-child { border-color: var(--control-line); }
+
+@media (max-width: 35rem) {
+  .site-header nav { gap: .15rem .55rem; }
+}
+
+@media (min-width: 45rem) {
+  .concept-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 78rem) {
+  .experiment-status-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
